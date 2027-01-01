@@ -99,28 +99,44 @@ module.exports = [
   //     },
   //   },
   // ],
+  // [
+  //   'vuepress-plugin-comment', // 评论（旧版 Valine / LeanCloud，已停用并迁移至 Waline）
+  //   {
+  //     choosen: 'valine',
+  //     options: {
+  //       el: '#valine-vuepress-comment',
+  //       appId: 'K9WhYbRoMssatveHE1HWSyOT-gzGzoHsz',
+  //       appKey: 'XkMCm3pFLMbhpUJg9gUfojdr',
+  //       placeholder: '请留下你的足迹 ~~',
+  //       path: '<%- frontmatter.permalink %>',
+  //       avatar: 'mp',
+  //       pageSize: 30,
+  //       visitor: false,
+  //       recordIP: true,
+  //       enableQQ: false,
+  //       meta: ['nick'],
+  //       requiredFields: ['nick'],
+  //     }
+  //   }
+  // ],
   [
-    'vuepress-plugin-comment', // 评论
+    require('../plugins/waline-comment'), // 评论（Waline，对接与新站共用的后端服务）
     {
-      // 具体参数请看官网：https://valine.js.org/
-      choosen: 'valine',
-      // options 选项中的所有参数，会传给 Valine 的配置
+      container: 'main.page',
       options: {
-        el: '#valine-vuepress-comment',
-        appId: 'K9WhYbRoMssatveHE1HWSyOT-gzGzoHsz',
-        appKey: 'XkMCm3pFLMbhpUJg9gUfojdr',
-        placeholder: '请留下你的足迹 ~~',
-        path: '<%- frontmatter.permalink %>',
-        // 有 URL、''、mp、identicon、monsterid、wavatar、retro、robohash、hide 头像选择，具体头像是什么样子，请访问 https://valine.js.org/avatar.html
-        avatar: 'mp',	// 默认头像
-        pageSize: 30,   // 评论列表分页，每页条数
-        visitor: false,    // 文章访问量统计
-        recordIP: true,   // 是否记录评论者 IP
-        enableQQ: false,   // 是否启用昵称框自动获取 QQ 昵称和 QQ 头像, 默认关闭
-        meta: ['nick'], //仅要求昵称
-        requiredFields: ['nick'], //仅要求昵称
-      }
-    }
+        serverURL: 'https://comment.jx.alloy.run',
+        lang: 'zh-CN',
+        login: 'disable', // 关闭前端登录，仅匿名评论；管理员走后台管理入口
+        meta: ['nick'], // 仅显示昵称栏
+        requiredMeta: ['nick'], // 仅要求昵称
+        pageSize: 30, // 评论列表分页，每页条数
+        pageview: false, // 关闭文章阅读量统计（与原站一致）
+        dark: 'body.theme-mode-dark', // 跟随 Vdoing 暗色模式
+        locale: {
+          placeholder: '请留下你的足迹 ~~',
+        },
+      },
+    },
   ],
   [
     '@vuepress/last-updated', // "上次更新"时间格式
